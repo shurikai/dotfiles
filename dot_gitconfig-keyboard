@@ -1,0 +1,4 @@
+[user]
+    name = Jason Chestnut
+    email = pauperboards@gmail.com
+    signingKey = ~/.ssh/id_ed25519_signing_paperboards.pub

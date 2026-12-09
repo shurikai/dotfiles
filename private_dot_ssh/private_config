@@ -1,0 +1,33 @@
+# macOS-specific options
+IgnoreUnknown UseKeychain
+
+# Local infrastructure
+Host ashyn
+    User root
+
+# Personal and Castanea GitHub account
+Host github.com
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_shurikai
+    IdentitiesOnly yes
+    AddKeysToAgent 8h
+    UseKeychain yes
+
+# Pauperboards GitHub account
+Host github-pauperboards
+    HostName github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519_github_paperboards
+    IdentitiesOnly yes
+    AddKeysToAgent 8h
+    UseKeychain yes
+
+# Shared defaults
+Host *
+    AddKeysToAgent yes
+    UseKeychain yes
+
+# Default authentication key for non-GitHub hosts
+Host * !github.com !github-pauperboards
+    IdentityFile ~/.ssh/id_ed25519

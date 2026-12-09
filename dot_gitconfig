@@ -1,0 +1,42 @@
+
+[user]
+    name = Jason Chestnut
+    email = jason.chestnut@gmail.com
+    signingKey = ~/.ssh/id_ed25519_signing.pub
+    useConfigOnly = true
+
+[core]
+    sshCommand = /usr/bin/ssh
+
+[init]
+    defaultBranch = main
+
+[gpg]
+    format = ssh
+
+[gpg "ssh"]
+    program = /usr/bin/ssh-keygen
+    allowedSignersFile = ~/.config/git/allowed_signers
+
+[commit]
+    gpgSign = true
+
+[tag]
+    gpgSign = true
+
+[push]
+    default = simple
+    autoSetupRemote = true
+
+[fetch]
+    prune = true
+
+[pull]
+    ff = only
+
+[includeIf "gitdir:~/projects/castanea/"]
+    path = ~/.gitconfig-castanea
+
+[includeIf "gitdir:~/projects/keyboard/"]
+    path = ~/.gitconfig-keyboard
+

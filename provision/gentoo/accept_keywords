@@ -1,0 +1,2 @@
+>=app-editors/neovim-0.12 ~amd64
+app-admin/chezmoi ~amd64

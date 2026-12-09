@@ -1,0 +1,37 @@
+# Configuration management
+app-admin/chezmoi
+
+# Shell and prompt
+app-shells/zsh
+app-shells/starship
+app-shells/fzf
+
+# Version control
+dev-vcs/git
+dev-vcs/git-lfs
+dev-util/github-cli
+
+# Development
+>=app-editors/neovim-0.12
+
+# Navigation and text processing
+sys-apps/bat
+sys-apps/eza
+sys-apps/fd
+sys-apps/ripgrep
+app-text/tree
+
+# Data processing
+app-misc/jq
+
+# System and networking utilities
+sys-process/btop
+app-misc/tmux
+net-misc/openssh
+net-misc/curl
+net-misc/wget
+
+# Graphical terminal and clipboard
+x11-terms/wezterm
+gui-apps/wl-clipboard
+

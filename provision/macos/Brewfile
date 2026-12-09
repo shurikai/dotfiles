@@ -1,0 +1,36 @@
+
+# Configuration management
+brew "chezmoi"
+brew "git"
+brew "gh"
+
+# Development environment
+brew "mise"
+brew "neovim"
+brew "jdtls"
+
+# Shell and navigation
+brew "starship"
+brew "fzf"
+brew "eza"
+brew "fd"
+brew "ripgrep"
+brew "bat"
+brew "tree"
+
+# Data processing
+brew "jq"
+
+# System and networking utilities
+brew "btop"
+brew "tmux"
+brew "wget"
+
+# Terminal
+cask "wezterm"
+
+# Fonts
+cask "font-iosevka-nerd-font"
+cask "font-iosevka-term-nerd-font"
+cask "font-iosevka-term-slab-nerd-font"
+

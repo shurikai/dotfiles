@@ -1,0 +1,78 @@
+# ------------------------------------------------------------------
+# Environment
+# ------------------------------------------------------------------
+
+typeset -U path PATH
+path=("$HOME/.local/bin" $path)
+export PATH
+
+# ------------------------------------------------------------------
+# History
+# ------------------------------------------------------------------
+
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS
+setopt SHARE_HISTORY
+
+# ------------------------------------------------------------------
+# Shell behavior
+# ------------------------------------------------------------------
+
+setopt AUTO_CD
+setopt INTERACTIVE_COMMENTS
+
+bindkey -e
+
+# ------------------------------------------------------------------
+# Completion
+# ------------------------------------------------------------------
+
+autoload -Uz compinit
+compinit
+
+# ------------------------------------------------------------------
+# Aliases
+# ------------------------------------------------------------------
+
+if command -v eza >/dev/null 2>&1; then
+    alias ll='eza -lh --group-directories-first'
+    alias la='eza -lah --group-directories-first'
+    alias lt='eza --tree --level=2'
+else
+    alias ll='ls -lh'
+    alias la='ls -lah'
+
+    if command -v tree >/dev/null 2>&1; then
+        alias lt='tree -L 2'
+    fi
+fi
+
+# ------------------------------------------------------------------
+# Interactive tools
+# ------------------------------------------------------------------
+
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+fi
+
+# ------------------------------------------------------------------
+# Development environment
+# ------------------------------------------------------------------
+
+if command -v mise >/dev/null 2>&1; then
+    eval "$(mise activate zsh)"
+fi
+
+# ------------------------------------------------------------------
+# Prompt
+# ------------------------------------------------------------------
+
+if command -v starship >/dev/null 2>&1; then
+    eval "$(starship init zsh)"
+fi
+

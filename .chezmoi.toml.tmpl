@@ -1,0 +1,8 @@
+{{- $profile := promptStringOnce . "profile" "Machine profile (development/infrastructure/minimal)" -}}
+
+{{- if not (has $profile (list "development" "infrastructure" "minimal")) -}}
+{{- fail "Invalid machine profile" -}}
+{{- end }}
+
+[data]
+    profile = {{ $profile | quote }}

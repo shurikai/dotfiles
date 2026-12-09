@@ -1,3 +1,20 @@
+# Repository documentation and provisioning
+README.md
 provision
 provision/**
-README.md
+
+{{ if ne .profile "development" }}
+# Development-only configuration
+.config/wezterm
+.config/wezterm/**
+.config/mise
+.config/mise/**
+.config/nvim
+.config/nvim/**
+.gitconfig
+.gitconfig-castanea
+.gitconfig-keyboard
+.config/git
+.config/git/**
+.ssh/config
+{{ end }}

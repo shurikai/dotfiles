@@ -39,6 +39,7 @@ compinit
 # Aliases
 # ------------------------------------------------------------------
 
+alias ls='ls --color=yes -F'
 if command -v eza >/dev/null 2>&1; then
     alias ll='eza -lh --group-directories-first'
     alias la='eza -lah --group-directories-first'

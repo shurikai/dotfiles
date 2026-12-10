@@ -11,6 +11,7 @@ printf '%s\n' "$SHELL"
 ```
 
 On Linux, inspect `/etc/os-release`. Follow [package provisioning](../provision/README.md) for the platform. If the repository is not yet cloned, obtain the manifests on an existing workstation or clone a temporary read-only copy after installing Git. Keep a backup of any existing files that will be managed; preserve permissions and protect the backup from other users.
+Run the initial provisioning commands using the machine's existing shell. Do not assume Zsh, Git, or other development utilities are installed. Install the appropriate profile's package dependencies before initializing chezmoi or changing the login shell.
 
 ## 2. Install chezmoi and establish repository access
 

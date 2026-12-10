@@ -1,6 +1,8 @@
 # Repository documentation and provisioning
 # # Repository documentation and provisioning
 README.md
+docs
+docs/**
 provision
 provision/**
 

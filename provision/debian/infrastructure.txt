@@ -1,0 +1,25 @@
+
+# Shell
+zsh
+starship
+fzf
+
+# Configuration management and version control
+git
+
+# Navigation and text processing
+ripgrep
+fd-find
+bat
+eza
+tree
+jq
+
+# System administration
+tmux
+htop
+btop
+
+# Editing
+neovim
+

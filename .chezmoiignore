@@ -22,4 +22,5 @@ provision/**
 # Minimal machines do not receive Neovim configuration
 .config/nvim
 .config/nvim/**
+.vimrc
 {{ end }}

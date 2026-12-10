@@ -1,0 +1,14 @@
+# Bootstrap and configuration management
+git
+curl
+ca-certificates
+
+# Interactive shell
+zsh
+
+# Navigation and text processing
+ripgrep
+jq
+
+# Editing
+vim

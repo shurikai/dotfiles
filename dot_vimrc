@@ -1,0 +1,66 @@
+
+set nocompatible
+
+let mapleader = " "
+let maplocalleader = " "
+
+" Appearance
+syntax enable
+set background=dark
+colorscheme desert
+set number
+set relativenumber
+set cursorline
+set nowrap
+set scrolloff=8
+set sidescrolloff=8
+set laststatus=2
+set ruler
+
+" Editing
+filetype plugin indent on
+set expandtab
+set tabstop=4
+set shiftwidth=4
+set softtabstop=4
+set backspace=indent,eol,start
+set hidden
+set confirm
+
+" Search
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+
+" Windows
+set splitbelow
+set splitright
+
+" History and completion
+set history=1000
+set wildmenu
+set wildmode=longest:full,full
+
+" Keymaps
+nnoremap <silent> <Esc> :nohlsearch<CR>
+
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+nnoremap <leader>e :Explore<CR>
+nnoremap <leader>bd :bdelete<CR>
+nnoremap <leader>bn :enew<CR>
+
+xnoremap < <gv
+xnoremap > >gv
+
+" Make privileged editing visually distinct
+if $USER ==# 'root'
+    highlight StatusLine ctermfg=White ctermbg=DarkRed
+        \ guifg=#ffffff guibg=#802020
+    set statusline=\ ROOT\ \|\ %f\ %m%r%h%w%=%l:%c\ %p%%
+endif
+

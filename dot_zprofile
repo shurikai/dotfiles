@@ -7,3 +7,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
     fi
 fi
 
+# Restore SSH identities from macOS Keychain.
+if [[ "$OSTYPE" == darwin* && -n "$SSH_AUTH_SOCK" ]]; then
+    /usr/bin/ssh-add --apple-load-keychain >/dev/null 2>&1
+fi

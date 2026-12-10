@@ -49,7 +49,9 @@ config.color_scheme = "Everforest Hard Dark"
 config.font = wezterm.font("IosevkaTermSlab Nerd Font", {
     weight = "Regular",
 })
-config.font_size = 14
+
+config.font_size = 16
+config.adjust_window_size_when_changing_font_size = false
 
 config.window_decorations = "RESIZE"
 config.window_close_confirmation = "AlwaysPrompt"

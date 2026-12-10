@@ -22,40 +22,43 @@ vim.keymap.set("n", "k", "gk", {
 })
 
 local map = vim.keymap.set
-local select = require("nvim-treesitter-textobjects.select")
-local move = require("nvim-treesitter-textobjects.move")
 
--- Markdown text objects
-for lhs, query in pairs({
-    aS = "@section.outer",
-    ah = "@heading.outer",
-    af = "@codeblock.outer",
-    ["if"] = "@codeblock.inner",
-    al = "@listitem.outer",
-}) do
-    map({ "x", "o" }, lhs, function()
-        select.select_textobject(query, "textobjects")
-    end, {
-        buffer = true,
-        desc = "Markdown " .. query,
-    })
-end
+if require("config.profile") == "development" then
+    local select = require("nvim-treesitter-textobjects.select")
+    local move = require("nvim-treesitter-textobjects.move")
 
--- Markdown navigation
-for lhs, args in pairs({
-    ["]h"] = { "goto_next_start", "@heading.outer" },
-    ["[h"] = { "goto_previous_start", "@heading.outer" },
-    ["]m"] = { "goto_next_start", "@codeblock.outer" },
-    ["[m"] = { "goto_previous_start", "@codeblock.outer" },
-    ["]l"] = { "goto_next_start", "@listitem.outer" },
-    ["[l"] = { "goto_previous_start", "@listitem.outer" },
-}) do
-    map({ "n", "x", "o" }, lhs, function()
-        move[args[1]](args[2], "textobjects")
-    end, {
-        buffer = true,
-        desc = "Markdown " .. args[2],
-    })
+    -- Markdown text objects
+    for lhs, query in pairs({
+        aS = "@section.outer",
+        ah = "@heading.outer",
+        af = "@codeblock.outer",
+        ["if"] = "@codeblock.inner",
+        al = "@listitem.outer",
+    }) do
+        map({ "x", "o" }, lhs, function()
+            select.select_textobject(query, "textobjects")
+        end, {
+            buffer = true,
+            desc = "Markdown " .. query,
+        })
+    end
+
+    -- Markdown navigation
+    for lhs, args in pairs({
+        ["]h"] = { "goto_next_start", "@heading.outer" },
+        ["[h"] = { "goto_previous_start", "@heading.outer" },
+        ["]m"] = { "goto_next_start", "@codeblock.outer" },
+        ["[m"] = { "goto_previous_start", "@codeblock.outer" },
+        ["]l"] = { "goto_next_start", "@listitem.outer" },
+        ["[l"] = { "goto_previous_start", "@listitem.outer" },
+    }) do
+        map({ "n", "x", "o" }, lhs, function()
+            move[args[1]](args[2], "textobjects")
+        end, {
+            buffer = true,
+            desc = "Markdown " .. args[2],
+        })
+    end
 end
 
 map("n", "<leader>ts", function()

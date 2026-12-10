@@ -100,11 +100,13 @@ map("n", "<leader>sD", fzf.diagnostics_document, {
     desc = "Document diagnostics",
 })
 
--- LSP symbols
-map("n", "<leader>ss", fzf.lsp_document_symbols, {
-    desc = "Document symbols",
-})
+if require("config.profile") == "development" then
+    -- LSP symbols
+    map("n", "<leader>ss", fzf.lsp_document_symbols, {
+        desc = "Document symbols",
+    })
 
-map("n", "<leader>sS", fzf.lsp_live_workspace_symbols, {
-    desc = "Workspace symbols",
-})
+    map("n", "<leader>sS", fzf.lsp_live_workspace_symbols, {
+        desc = "Workspace symbols",
+    })
+end

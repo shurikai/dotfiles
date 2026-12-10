@@ -1,6 +1,8 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
+local development = require("config.profile") == "development"
+
 require("config.options")
 require("config.keymaps")
 require("config.autocmds")
@@ -10,13 +12,25 @@ require("config.theme")
 require("plugins.picker")
 require("plugins.explorer")
 
-require("config.lsp")
+if development then
+    require("config.lsp")
+end
 require("config.winbar")
 require("config.statusline")
 
-require("plugins.treesitter")
+if development then
+    require("plugins.treesitter")
+end
+
 require("plugins.mini")
-require("plugins.textobjects")
+
+if development then
+    require("plugins.textobjects")
+end
+
 require("plugins.gitsigns")
-require("plugins.formatting")
-require("plugins.linting")
+
+if development then
+    require("plugins.formatting")
+    require("plugins.linting")
+end

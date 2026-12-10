@@ -1,5 +1,7 @@
 local api = vim.api
 
+local development = require("config.profile") == "development"
+
 -- Syntax nodes that represent named scopes.
 local scope_types = {
     function_definition = true,
@@ -59,6 +61,14 @@ end
 -- Find named enclosing Treesitter scopes.
 local function get_context(win)
     local buf = api.nvim_win_get_buf(win)
+
+    if not development then
+        local name = api.nvim_buf_get_name(buf)
+
+        return name == "" and "[No Name]"
+            or vim.fn.fnamemodify(name, ":~:.")
+    end
+
     local cursor = api.nvim_win_get_cursor(win)
 
     local ok, node = pcall(vim.treesitter.get_node, {

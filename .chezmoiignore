@@ -1,4 +1,5 @@
 # Repository documentation and provisioning
+# # Repository documentation and provisioning
 README.md
 provision
 provision/**
@@ -9,12 +10,16 @@ provision/**
 .config/wezterm/**
 .config/mise
 .config/mise/**
-.config/nvim
-.config/nvim/**
 .gitconfig
 .gitconfig-castanea
 .gitconfig-keyboard
 .config/git
 .config/git/**
 .ssh/config
+{{ end }}
+
+{{ if eq .profile "minimal" }}
+# Minimal machines do not receive Neovim configuration
+.config/nvim
+.config/nvim/**
 {{ end }}

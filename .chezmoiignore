@@ -26,3 +26,7 @@ provision/**
 .config/nvim/**
 .vimrc
 {{ end }}
+
+{{ if eq .profile "minimal" }}
+.config/zsh/colors.zsh
+{{ end }}

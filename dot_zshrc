@@ -52,6 +52,10 @@ else
     fi
 fi
 
+if command -v tree >/dev/null 2>&1; then
+    alias tree='tree -C'
+fi
+
 # ------------------------------------------------------------------
 # Interactive tools
 # ------------------------------------------------------------------
@@ -93,3 +97,17 @@ fi
 # Environment maintenance
 # ------------------------------------------------------------------
 alias czprofile="chezmoi execute-template '{{ .profile }}'"
+
+# ------------------------------------------------------------------
+# Everforest colors
+# ------------------------------------------------------------------
+# Everforest file colors for unprivileged sessions.
+if (( EUID != 0 )); then
+    if [[ -r ~/.config/zsh/colors.zsh ]]; then
+        source ~/.config/zsh/colors.zsh
+    fi
+fi
+
+if [[ -n "$LS_COLORS" ]];  then
+    zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+fi

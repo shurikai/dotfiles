@@ -112,3 +112,14 @@ fi
 if [[ -n "$LS_COLORS" ]];  then
     zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 fi
+
+# ------------------------------------------------------------------
+# Obsidian Vault related
+# ------------------------------------------------------------------
+VAULT="$HOME/Vault"
+alias vault='cd "$VAULT" && nvim +"Obsidian today"'
+vsync() {
+  git -C "$VAULT" add -A &&
+  { git -C "$VAULT" diff --cached --quiet || git -C "$VAULT" commit -qm "vault: $(date +%F)"; } &&
+  git -C "$VAULT" pull --rebase -q && git -C "$VAULT" push -q && echo "vault synced"
+}

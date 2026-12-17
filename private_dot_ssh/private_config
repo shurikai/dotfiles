@@ -31,3 +31,4 @@ Host *
 # Default authentication key for non-GitHub hosts
 Host * !github.com !github-pauperboards
     IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
